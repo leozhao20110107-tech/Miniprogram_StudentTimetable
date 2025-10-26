@@ -1,0 +1,116 @@
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <text class="header-title">排课管理</text>
+    <view class="header-actions">
+      <view class="refresh-btn" bindtap="refreshCourses">刷新课程</view>
+    </view>
+    <view class="header-right">
+        <view class="logout-btn" bindtap="logout">退出</view>
+    </view>
+  </view>
+
+  <!-- 选择现有排课计划 -->
+  <view class="schedule-selector" wx:if="{{existingSchedules.length > 0}}">
+    <text class="selector-label">选择现有排课计划:</text>
+    <picker range="{{existingSchedules}}" range-key="name" value="{{selectedScheduleIndex}}" bindchange="onScheduleSelect">
+      <view class="picker">
+        {{selectedScheduleName}}
+      </view>
+    </picker>
+  </view>
+
+  <!-- 排课计划名称 -->
+  <view class="schedule-header">
+    <input class="schedule-name" placeholder="输入新排课计划名称" value="{{scheduleName}}" bindinput="onScheduleNameInput" />
+    <button class="save-btn" bindtap="saveSchedule">{{selectedScheduleId ? '更新排课计划' : '保存排课计划'}}</button>
+  </view>
+
+  <!-- 课程表 -->
+  <view class="timetable">
+    <!-- 表头 -->
+    <view class="time-header">
+      <view class="time-cell">时间/星期</view>
+      <view class="day-cell" wx:for="{{days}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <!-- 表格主体 -->
+    <view class="time-body">
+      <!-- 时间列 -->
+      <view class="time-column">
+        <view class="time-slot" wx:for="{{periods}}" wx:key="period">
+          <text class="period">第{{item.period}}节</text>
+          <text class="time">{{item.start}}-{{item.end}}</text>
+        </view>
+      </view>
+
+      <!-- 课程内容列 -->
+      <view class="days-column">
+        <view class="day-column" wx:for="{{timeSlots}}" wx:for-index="dayIndex" wx:key="day{{dayIndex}}">
+          <view class="time-slot-cell" 
+                wx:for="{{item}}" 
+                wx:for-index="periodIndex"
+                wx:key="slot{{dayIndex}}{{periodIndex}}"
+                bindtap="editTimeSlot"
+                data-day="{{dayIndex + 1}}"
+                data-period="{{periodIndex + 1}}">
+            <view class="slot-content {{item.type}}">
+              <text wx:if="{{item.type === 'free'}}">空课</text>
+              <text wx:if="{{item.type === 'required'}}">必修课</text>
+              <text wx:if="{{item.type === 'elective'}}">{{item.block}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑时间段弹窗 -->
+  <view class="modal {{showEditModal ? 'show' : ''}}" catchtap="hideEditModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text>编辑时间段</text>
+        <text class="close" bindtap="hideEditModal">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="label">时间段:</text>
+          <text class="time-info">{{currentEditSlot ? days[currentEditSlot.day-1] + ' 第' + currentEditSlot.period + '节 (' + currentEditSlot.startTime + '-' + currentEditSlot.endTime + ')' : ''}}</text>
+        </view>
+
+        <view class="form-item">
+          <text class="label">课程类型:</text>
+          <picker range="{{typeOptions}}" range-key="name" value="{{typeIndex}}" bindchange="onTypeChange">
+            <view class="picker">
+              {{typeOptions[typeIndex].name}}
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-item" wx:if="{{typeIndex === 1}}">
+          <text class="label">必修课程:</text>
+          <picker range="{{requiredCourses}}" range-key="name" value="{{requiredCourseIndex}}" bindchange="onRequiredCourseChange">
+            <view class="picker">
+              {{requiredCourses[requiredCourseIndex] ? requiredCourses[requiredCourseIndex].name : '选择必修课程'}}
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-item" wx:if="{{typeIndex === 2}}">
+          <text class="label">选修Block:</text>
+          <picker range="{{blocks}}" value="{{blockIndex}}" bindchange="onBlockChange">
+            <view class="picker">
+              {{blocks[blockIndex] || '选择Block'}}
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <button class="btn cancel" bindtap="hideEditModal">取消</button>
+        <button class="btn confirm" bindtap="saveTimeSlot">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

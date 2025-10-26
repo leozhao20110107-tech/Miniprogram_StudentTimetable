@@ -1,0 +1,105 @@
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <text class="header-title">我的课程表</text>
+    <view class="header-right">
+        <view class="logout-btn" bindtap="logout">退出</view>
+    </view>
+  </view>
+
+  <!-- 课程表 -->
+  <view class="timetable">
+    <!-- 表头 -->
+    <view class="time-header">
+      <view class="time-cell">时间/星期</view>
+      <view class="day-cell" wx:for="{{days}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <!-- 表格主体 -->
+    <view class="time-body">
+      <!-- 时间列 -->
+      <view class="time-column">
+        <view class="time-slot" wx:for="{{periods}}" wx:key="period">
+          <text class="period">第{{item.period}}节</text>
+          <text class="time">{{item.start}}-{{item.end}}</text>
+        </view>
+      </view>
+
+      <!-- 课程内容列 -->
+<!-- 课程内容列 -->
+      <view class="days-column">
+         <view class="day-column" wx:for="{{timetableData}}" wx:for-index="dayIndex" wx:key="day{{dayIndex}}">
+           <view class="time-slot-cell" 
+                 wx:for="{{item}}" 
+                  wx:for-index="periodIndex"
+                  wx:key="slot{{dayIndex}}{{periodIndex}}"
+                 bindtap="showCourseDetail"
+                 data-course="{{course}}"
+                 data-day="{{dayIndex}}"
+                 data-period="{{periodIndex}}">
+              <!-- 简化显示：只显示课程名称和类型 -->
+              <view wx:if="{{item.length > 0}}" class="course-slot {{item[0].type}}">
+               <text class="course-name">{{item[0].name}}</text>
+               <text class="course-type">{{item[0].type === 'required' ? '必修' : '选修'}}</text>
+             </view>
+              <view wx:else class="empty-slot">
+                <text>无课程</text>
+              </view>
+           </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="course-modal {{showCourseModal ? 'show' : ''}}" catchtap="hideCourseDetail">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text>课程详情</text>
+      <text class="close" bindtap="hideCourseDetail">×</text>
+    </view>
+    
+    <view class="modal-body" wx:if="{{currentCourse}}">
+      <view class="detail-item">
+        <text class="detail-label">课程名称:</text>
+        <text class="detail-value">{{currentCourse.name}}</text>
+      </view>
+      
+      <view class="detail-item">
+        <text class="detail-label">授课教师:</text>
+        <text class="detail-value">{{currentCourse.teacher || '未设置'}}</text>
+      </view>
+      
+      <view class="detail-item">
+        <text class="detail-label">上课地点:</text>
+        <text class="detail-value">{{currentCourse.location || '未设置'}}</text>
+      </view>
+      
+      <view class="detail-item">
+        <text class="detail-label">课程类型:</text>
+        <text class="detail-value {{currentCourse.type}}">
+          {{currentCourse.type === 'required' ? '必修课' : '选修课'}}
+        </text>
+      </view>
+      
+      <view class="detail-item" wx:if="{{currentCourseTime}}">
+        <text class="detail-label">上课时间:</text>
+        <text class="detail-value">{{currentCourseTime}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+
+
+  <!-- 加载提示 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && isEmpty}}">
+    <text class="empty-text">暂无课程数据</text>
+    <text class="empty-desc">请先进行选课或联系管理员设置排课计划</text>
+    <button class="empty-btn" bindtap="goToSelect">去选课</button>
+  </view>
+</view>

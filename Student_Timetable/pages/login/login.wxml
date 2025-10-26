@@ -1,0 +1,47 @@
+<view class="login-container">
+  <view class="header">
+    <text class="title">课程表管理系统</text>
+    <text class="subtitle">请选择您的身份</text>
+  </view>
+
+  <view class="role-selection">
+    <view class="role-card admin" bindtap="loginAsAdmin">
+      <image class="role-icon" src="/images/admin-icon.png"></image>
+      <text class="role-title">管理员</text>
+      <text class="role-desc">管理课程排期和学生信息</text>
+    </view>
+
+    <view class="role-card student" bindtap="loginAsStudent">
+      <image class="role-icon" src="/images/student-icon.png"></image>
+      <text class="role-title">学生</text>
+      <text class="role-desc">查看课表和进行选课</text>
+    </view>
+  </view>
+
+  <!-- 管理员登录表单 -->
+  <view class="modal {{showAdminLogin ? 'show' : ''}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text>管理员登录</text>
+        <text class="close" bindtap="hideAdminLogin">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="label">用户名:</text>
+          <input value="{{adminUsername}}" placeholder="请输入用户名" bindinput="onAdminUsernameInput" />
+        </view>
+
+        <view class="form-item">
+          <text class="label">密码:</text>
+          <input value="{{adminPassword}}" password placeholder="请输入密码" bindinput="onAdminPasswordInput" />
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <button class="btn cancel" bindtap="hideAdminLogin">取消</button>
+        <button class="btn confirm" bindtap="submitAdminLogin">登录</button>
+      </view>
+    </view>
+  </view>
+</view>

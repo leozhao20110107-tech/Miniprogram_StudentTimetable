@@ -1,0 +1,156 @@
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <text class="header-title">课程管理</text>
+    <view class="header-actions">
+      <button class="add-btn" bindtap="showAddModal">添加课程</button>
+    </view>
+    <view class="header-right">
+        <view class="logout-btn" bindtap="logout">退出</view>
+    </view>
+  </view>
+
+  <!-- 搜索和筛选 -->
+  <view class="filter-section">
+    <view class="search-box">
+      <input class="search-input" placeholder="搜索课程名称或教师" value="{{searchKeyword}}" bindinput="onSearchInput" />
+      <text class="search-icon">🔍</text>
+    </view>
+    <view class="filter-options">
+      <picker range="{{filterOptions}}" value="{{filterIndex}}" bindchange="onFilterChange">
+        <view class="filter-picker">
+          {{filterOptions[filterIndex]}}
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 课程统计 -->
+  <view class="stats-section">
+    <view class="stat-item">
+      <text class="stat-number">{{stats.total}}</text>
+      <text class="stat-label">总课程</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{stats.required}}</text>
+      <text class="stat-label">必修课</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">{{stats.elective}}</text>
+      <text class="stat-label">选修课</text>
+    </view>
+  </view>
+
+  <!-- 课程列表 -->
+  <view class="courses-list">
+    <view class="course-card" wx:for="{{filteredCourses}}" wx:key="_id">
+      <view class="course-header">
+        <text class="course-name">{{item.name}}</text>
+        <view class="course-type {{item.type}}">
+          <text>{{item.type === 'required' ? '必修' : '选修'}}</text>
+          <text wx:if="{{item.type === 'elective'}}" class="block-tag">{{item.block}}</text>
+        </view>
+      </view>
+      
+      <view class="course-details">
+        <view class="detail-item">
+          <text class="detail-label">教师:</text>
+          <text class="detail-value">{{item.teacher || '未设置'}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">学分:</text>
+          <text class="detail-value">{{item.credit || 0}}学分</text>
+        </view>
+        <view class="detail-item" wx:if="{{item.location}}">
+          <text class="detail-label">地点:</text>
+          <text class="detail-value">{{item.location}}</text>
+        </view>
+        <view class="detail-item" wx:if="{{item.description}}">
+          <text class="detail-label">描述:</text>
+          <text class="detail-value">{{item.description}}</text>
+        </view>
+      </view>
+
+      <view class="course-actions">
+        <button class="btn edit" size="mini" bindtap="editCourse" data-id="{{item._id}}">编辑</button>
+        <button class="btn delete" size="mini" bindtap="deleteCourse" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{filteredCourses.length === 0 && !loading}}">
+    <text class="empty-text">暂无课程数据</text>
+    <text class="empty-desc">点击上方"添加课程"按钮来创建课程</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 添加/编辑课程弹窗 -->
+  <view class="modal {{showAddModal ? 'show' : ''}}" catchtap="hideAddModal">
+    <view class="modal-content course-modal" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text>{{editingCourse ? '编辑课程' : '添加课程'}}</text>
+        <text class="close" bindtap="hideAddModal">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="label">课程名称 *</text>
+          <input class="form-input" value="{{formData.name}}" placeholder="请输入课程名称" bindinput="onNameInput" />
+        </view>
+
+        <view class="form-item">
+          <text class="label">课程类型 *</text>
+          <radio-group class="radio-group" bindchange="onTypeChange">
+            <label class="radio-label">
+              <radio value="required" checked="{{formData.type === 'required'}}" />必修课
+            </label>
+            <label class="radio-label">
+              <radio value="elective" checked="{{formData.type === 'elective'}}" />选修课
+            </label>
+          </radio-group>
+        </view>
+
+        <view class="form-item" wx:if="{{formData.type === 'elective'}}">
+          <text class="label">所属Block *</text>
+          <picker range="{{blocks}}" value="{{blockIndex}}" bindchange="onBlockChange">
+            <view class="picker">
+              {{blocks[blockIndex] || '请选择Block'}}
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-row">
+          <view class="form-item half">
+            <text class="label">授课教师</text>
+            <input class="form-input" value="{{formData.teacher}}" placeholder="请输入教师姓名" bindinput="onTeacherInput" />
+          </view>
+          <view class="form-item half">
+            <text class="label">学分</text>
+            <input class="form-input" type="number" value="{{formData.credit}}" placeholder="请输入学分" bindinput="onCreditInput" />
+          </view>
+        </view>
+
+        <view class="form-item">
+          <text class="label">上课地点</text>
+          <input class="form-input" value="{{formData.location}}" placeholder="请输入上课地点" bindinput="onLocationInput" />
+        </view>
+
+        <view class="form-item">
+          <text class="label">课程描述</text>
+          <textarea class="form-textarea" value="{{formData.description}}" placeholder="请输入课程描述（可选）" bindinput="onDescriptionInput" maxlength="200" />
+          <text class="textarea-counter">{{formData.description ? formData.description.length : 0}}/200</text>
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <button class="btn cancel" bindtap="hideAddModal">取消</button>
+        <button class="btn confirm" bindtap="saveCourse">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

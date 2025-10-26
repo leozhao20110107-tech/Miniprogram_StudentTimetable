@@ -1,0 +1,421 @@
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 页面头部 */
+.page-header {
+  display: flex;
+  justify-content: center; /* 标题居中 */
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding: 20rpx;
+  background: white;
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+  position: relative; /* 为绝对定位子元素提供参考 */
+}
+
+.header-right {
+  position: absolute;
+  right: -250rpx;
+  top: 50%;
+  transform: translateY(-100%);
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.header-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.add-btn {
+  background: #007AFF;
+  color: white;
+  font-size: 24rpx;
+  padding: 15rpx 25rpx;
+  border-radius: 8rpx;
+}
+
+.logout-btn {
+  background: #967f00;
+  color: rgb(248, 248, 248);
+  font-size: 30rpx; /* 更小的字体 */
+  padding: 8rpx 16rpx; /* 更小的内边距 */
+  border-radius: 6rpx; /* 更小的圆角 */
+  line-height: 1.2;
+}
+
+/* 搜索和筛选 */
+.filter-section {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+  align-items: center;
+}
+
+.search-box {
+  flex: 1;
+  position: relative;
+}
+
+.search-input {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 20rpx 50rpx 20rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.search-icon {
+  position: absolute;
+  right: 20rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+}
+
+.filter-options {
+  width: 200rpx;
+}
+
+.filter-picker {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  text-align: center;
+}
+
+/* 统计信息 */
+.stats-section {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  border-radius: 10rpx;
+  padding: 30rpx 20rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #007AFF;
+  margin-bottom: 10rpx;
+}
+
+.stat-label {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 课程列表 */
+.courses-list {
+  margin-bottom: 30rpx;
+}
+
+.course-card {
+  background: white;
+  border-radius: 10rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.course-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.course-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.course-type {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+}
+
+.course-type.required text {
+  background: #007AFF;
+  color: white;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+.course-type.elective text:first-child {
+  background: #4CD964;
+  color: white;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+.block-tag {
+  background: #FF9500;
+  color: white;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  font-size: 20rpx;
+}
+
+.course-details {
+  margin-bottom: 20rpx;
+}
+
+.detail-item {
+  display: flex;
+  margin-bottom: 12rpx;
+  align-items: flex-start;
+}
+
+.detail-label {
+  width: 120rpx;
+  font-size: 26rpx;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  flex: 1;
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.4;
+}
+
+.course-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 20rpx;
+}
+
+.btn {
+  padding: 15rpx 25rpx;
+  border-radius: 6rpx;
+  font-size: 24rpx;
+  border: none;
+}
+
+.btn.edit {
+  background: #007AFF;
+  color: white;
+}
+
+.btn.delete {
+  background: #ff3b30;
+  color: white;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 40rpx;
+  background: white;
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.empty-text {
+  display: block;
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.empty-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 加载状态 */
+.loading {
+  text-align: center;
+  padding: 60rpx;
+  color: #666;
+}
+
+/* 弹窗样式 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 700rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.3);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.course-modal {
+  width: 85%;
+}
+
+.modal-header {
+  padding: 30rpx;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 32rpx;
+  background: #f8f9fa;
+}
+
+.close {
+  font-size: 40rpx;
+  color: #6c757d;
+  padding: 10rpx;
+}
+
+.close:active {
+  color: #495057;
+}
+
+.modal-body {
+  padding: 40rpx 30rpx;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+}
+
+.form-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.form-item.half {
+  flex: 1;
+}
+
+.label {
+  display: block;
+  margin-bottom: 15rpx;
+  color: #495057;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.form-input {
+  border: 1px solid #ced4da;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  background: white;
+  color: #495057;
+  font-size: 28rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-textarea {
+  border: 1px solid #ced4da;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  background: white;
+  color: #495057;
+  font-size: 28rpx;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 120rpx;
+}
+
+.textarea-counter {
+  display: block;
+  text-align: right;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+.radio-group {
+  display: flex;
+  gap: 40rpx;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #495057;
+}
+
+radio {
+  margin-right: 10rpx;
+}
+
+.picker {
+  border: 1px solid #ced4da;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  background: white;
+  color: #495057;
+  font-size: 28rpx;
+}
+
+.modal-footer {
+  display: flex;
+  border-top: 1px solid #e9ecef;
+}
+
+.btn.cancel {
+  flex: 1;
+  background: #f8f9fa;
+  color: #495057;
+  border-radius: 0;
+  border: none;
+  padding: 30rpx;
+  font-size: 28rpx;
+}
+
+.btn.confirm {
+  flex: 1;
+  background: #007AFF;
+  color: white;
+  border-radius: 0;
+  border: none;
+  padding: 30rpx;
+  font-size: 28rpx;
+}

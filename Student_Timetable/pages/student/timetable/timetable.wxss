@@ -1,0 +1,329 @@
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 页面头部 */
+.page-header {
+  display: flex;
+  justify-content: center; /* 标题居中 */
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding: 20rpx;
+  background: white;
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+  position: relative; /* 为绝对定位子元素提供参考 */
+}
+
+
+.header-right {
+  position: absolute;
+  right: -250rpx;
+  top: 50%;
+  transform: translateY(-100%);
+}
+
+
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.logout-btn {
+  background: #967f00;
+  color: rgb(248, 248, 248);
+  font-size: 30rpx; /* 更小的字体 */
+  padding: 8rpx 16rpx; /* 更小的内边距 */
+  border-radius: 6rpx; /* 更小的圆角 */
+  line-height: 1.2;
+}
+
+
+/* 课程表 */
+.timetable {
+  background: white;
+  border-radius: 10rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+  margin-bottom: 30rpx;
+  /* 添加精确布局 */
+  box-sizing: border-box;
+}
+
+.time-header {
+  display: flex;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+  /* 确保表头和表体宽度完全一致 */
+  box-sizing: border-box;
+}
+
+.time-cell, .day-cell {
+  flex: 1;
+  text-align: center;
+  padding: 25rpx 10rpx;
+  border-right: 1px solid #e9ecef;
+  font-weight: bold;
+  color: #495057;
+  /* 确保盒模型一致 */
+  box-sizing: border-box;
+}
+
+.time-cell {
+  background: #e9ecef;
+  width: 200rpx;
+  flex: none;
+}
+
+.time-body {
+  display: flex;
+  /* 防止flex布局的小数像素问题 */
+  min-width: 0;
+}
+
+.time-column {
+  width: 200rpx;
+  background: #f8f9fa;
+  border-right: 1px solid #e9ecef;
+  /* 确保盒模型一致 */
+  box-sizing: border-box;
+  flex: none;
+}
+
+.days-column {
+  flex: 1;
+  display: flex;
+  /* 防止flex布局的小数像素问题 */
+  min-width: 0;
+}
+
+.day-column {
+  flex: 1;
+  border-right: 1px solid #e9ecef;
+  /* 确保盒模型一致 */
+  box-sizing: border-box;
+  /* 防止flex布局的小数像素问题 */
+  min-width: 0;
+}
+
+.day-column:last-child {
+  border-right: none;
+}
+
+.time-slot {
+  height: 120rpx;
+  border-bottom: 1px solid #e9ecef;
+  padding: 15rpx 10rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #f8f9fa;
+  /* 确保盒模型一致 */
+  box-sizing: border-box;
+}
+
+.time-slot-cell {
+  height: 120rpx;
+  border-bottom: 1px solid #e9ecef;
+  padding: 8rpx;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 确保盒模型一致 */
+  box-sizing: border-box;
+}
+
+/* 课程详情弹窗 */
+.course-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.course-modal.show {
+  display: flex;
+}
+
+.course-modal .modal-content {
+  background: white;
+  width: 80%;
+  max-width: 600rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.3);
+}
+
+.course-modal .modal-header {
+  padding: 30rpx;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 32rpx;
+  background: #f8f9fa;
+}
+
+.course-modal .close {
+  font-size: 40rpx;
+  color: #6c757d;
+  padding: 10rpx;
+}
+
+.course-modal .close:active {
+  color: #495057;
+}
+
+.course-modal .modal-body {
+  padding: 40rpx 30rpx;
+}
+
+.detail-item {
+  margin-bottom: 30rpx;
+  display: flex;
+  align-items: flex-start;
+}
+
+.detail-label {
+  width: 160rpx;
+  color: #666;
+  font-size: 28rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  flex: 1;
+  color: #333;
+  font-size: 28rpx;
+  word-break: break-all;
+}
+
+.detail-value.required {
+  color: #1976d2;
+  font-weight: 500;
+}
+
+.detail-value.elective {
+  color: #388e3c;
+  font-weight: 500;
+}
+
+.course-slot {
+  height: 100%;
+  width: 100%;
+  border-radius: 8rpx;
+  padding: 10rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 2rpx solid transparent;
+}
+
+.course-slot.required {
+  background: #e3f2fd;
+  border-color: #2196f3;
+}
+
+.course-slot.elective {
+  background: #e8f5e9;
+  border-color: #4caf50;
+}
+
+.empty-slot {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 24rpx;
+}
+
+.course-name {
+  font-size: 24rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+  text-align: center;
+}
+
+.course-teacher {
+  font-size: 20rpx;
+  color: #666;
+  margin-bottom: 3rpx;
+}
+
+.course-location {
+  font-size: 18rpx;
+  color: #888;
+  margin-bottom: 3rpx;
+}
+
+.course-type {
+  font-size: 20rpx;
+  color: #fff;
+  background: #666;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+}
+
+.period {
+  font-weight: bold;
+  font-size: 24rpx;
+  color: #495057;
+}
+
+.time {
+  font-size: 20rpx;
+  color: #6c757d;
+  margin-top: 5rpx;
+}
+
+/* 加载状态 */
+.loading {
+  text-align: center;
+  padding: 60rpx;
+  color: #666;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 40rpx;
+}
+
+.empty-text {
+  display: block;
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.empty-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+.empty-btn {
+  background: #007AFF;
+  color: white;
+  padding: 20rpx 40rpx;
+  border-radius: 8rpx;
+}

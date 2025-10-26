@@ -1,0 +1,199 @@
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <text class="header-title">选课系统</text>
+    <view class="header-right">
+        <view class="logout-btn" bindtap="logout">退出</view>
+    </view>
+  </view>
+
+  <!-- 当前学期信息 -->
+  <view class="semester-info">
+    <text class="semester-title">{{currentSemester}}</text>
+    <text class="semester-desc">请为每个block选择课程或选择"不选"</text>
+  </view>
+
+  <!-- 必修课部分 -->
+  <view class="section required-courses">
+    <view class="section-header">
+      <text class="section-title">必修课程</text>
+      <text class="section-desc">以下为必须修读的课程</text>
+    </view>
+    <view class="courses-list">
+      <view class="course-item required" wx:for="{{requiredCourses}}" wx:key="_id">
+        <view class="course-info">
+          <text class="course-name">{{item.name}}</text>
+          <text class="course-teacher">{{item.teacher}}</text>
+          <text class="course-credit">{{item.credit}}学分</text>
+        </view>
+        <view class="course-status">
+          <text class="status-text">必修</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选修课部分 -->
+  <view class="section elective-courses">
+    <view class="section-header">
+      <text class="section-title">选修课程</text>
+      <text class="section-desc">请为每个block选择一门课程或选择"不选"</text>
+    </view>
+
+    <!-- Block 1 -->
+    <view class="block-section">
+      <view class="block-header">
+        <text class="block-title">Block 1</text>
+        <text class="block-desc">请选择一门课程</text>
+      </view>
+      <view class="courses-options">
+        <radio-group bindchange="onBlock1Change">
+          <label class="radio-item" wx:for="{{block1Courses}}" wx:key="_id">
+            <radio value="{{item._id}}" checked="{{selectedCourses.block1 === item._id}}" />
+            <view class="radio-content">
+              <text class="course-name">{{item.name}}</text>
+              <text class="course-details">{{item.teacher}} • {{item.credit}}学分</text>
+            </view>
+          </label>
+          <label class="radio-item no-selection">
+            <radio value="none" checked="{{selectedCourses.block1 === 'none'}}" />
+            <view class="radio-content">
+              <text class="course-name">不选</text>
+              <text class="course-details">不在该block选课</text>
+            </view>
+          </label>
+        </radio-group>
+      </view>
+    </view>
+
+    <!-- Block 2 -->
+    <view class="block-section">
+      <view class="block-header">
+        <text class="block-title">Block 2</text>
+        <text class="block-desc">请选择一门课程</text>
+      </view>
+      <view class="courses-options">
+        <radio-group bindchange="onBlock2Change">
+          <label class="radio-item" wx:for="{{block2Courses}}" wx:key="_id">
+            <radio value="{{item._id}}" checked="{{selectedCourses.block2 === item._id}}" />
+            <view class="radio-content">
+              <text class="course-name">{{item.name}}</text>
+              <text class="course-details">{{item.teacher}} • {{item.credit}}学分</text>
+            </view>
+          </label>
+          <label class="radio-item no-selection">
+            <radio value="none" checked="{{selectedCourses.block2 === 'none'}}" />
+            <view class="radio-content">
+              <text class="course-name">不选</text>
+              <text class="course-details">不在该block选课</text>
+            </view>
+          </label>
+        </radio-group>
+      </view>
+    </view>
+
+    <!-- Block 3 -->
+    <view class="block-section">
+      <view class="block-header">
+        <text class="block-title">Block 3</text>
+        <text class="block-desc">请选择一门课程</text>
+      </view>
+      <view class="courses-options">
+        <radio-group bindchange="onBlock3Change">
+          <label class="radio-item" wx:for="{{block3Courses}}" wx:key="_id">
+            <radio value="{{item._id}}" checked="{{selectedCourses.block3 === item._id}}" />
+            <view class="radio-content">
+              <text class="course-name">{{item.name}}</text>
+              <text class="course-details">{{item.teacher}} • {{item.credit}}学分</text>
+            </view>
+          </label>
+          <label class="radio-item no-selection">
+            <radio value="none" checked="{{selectedCourses.block3 === 'none'}}" />
+            <view class="radio-content">
+              <text class="course-name">不选</text>
+              <text class="course-details">不在该block选课</text>
+            </view>
+          </label>
+        </radio-group>
+      </view>
+    </view>
+
+    <!-- Block 4 -->
+    <view class="block-section">
+      <view class="block-header">
+        <text class="block-title">Block 4</text>
+        <text class="block-desc">请选择一门课程</text>
+      </view>
+      <view class="courses-options">
+        <radio-group bindchange="onBlock4Change">
+          <label class="radio-item" wx:for="{{block4Courses}}" wx:key="_id">
+            <radio value="{{item._id}}" checked="{{selectedCourses.block4 === item._id}}" />
+            <view class="radio-content">
+              <text class="course-name">{{item.name}}</text>
+              <text class="course-details">{{item.teacher}} • {{item.credit}}学分</text>
+            </view>
+          </label>
+          <label class="radio-item no-selection">
+            <radio value="none" checked="{{selectedCourses.block4 === 'none'}}" />
+            <view class="radio-content">
+              <text class="course-name">不选</text>
+              <text class="course-details">不在该block选课</text>
+            </view>
+          </label>
+        </radio-group>
+      </view>
+    </view>
+
+    <!-- Block 5 -->
+    <view class="block-section">
+      <view class="block-header">
+        <text class="block-title">Block 5</text>
+        <text class="block-desc">请选择一门课程</text>
+      </view>
+      <view class="courses-options">
+        <radio-group bindchange="onBlock5Change">
+          <label class="radio-item" wx:for="{{block5Courses}}" wx:key="_id">
+            <radio value="{{item._id}}" checked="{{selectedCourses.block5 === item._id}}" />
+            <view class="radio-content">
+              <text class="course-name">{{item.name}}</text>
+              <text class="course-details">{{item.teacher}} • {{item.credit}}学分</text>
+            </view>
+          </label>
+          <label class="radio-item no-selection">
+            <radio value="none" checked="{{selectedCourses.block5 === 'none'}}" />
+            <view class="radio-content">
+              <text class="course-name">不选</text>
+              <text class="course-details">不在该block选课</text>
+            </view>
+          </label>
+        </radio-group>
+      </view>
+    </view>
+  </view>
+
+  <!-- 冲突检测 -->
+  <view class="conflict-section" wx:if="{{conflicts.length > 0}}">
+    <view class="conflict-header">
+      <text class="conflict-title">⚠️ 课程时间冲突</text>
+    </view>
+    <view class="conflicts-list">
+      <view class="conflict-item" wx:for="{{conflicts}}" wx:key="index">
+        <text class="conflict-time">{{item.time}}</text>
+        <text class="conflict-courses">{{item.courses.join(' 与 ')}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="submitSelection" disabled="{{conflicts.length > 0}}">
+      {{conflicts.length > 0 ? '请先解决课程冲突' : '提交选课'}}
+    </button>
+    <text class="submit-tip" wx:if="{{conflicts.length > 0}}">请调整选课以解决时间冲突</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

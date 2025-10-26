@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/admin/schedule/schedule",
+    "pages/admin/courses/courses",
+    "pages/student/select/select",
+    "pages/student/timetable/timetable"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "课程表管理系统",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#007AFF",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/student/timetable/timetable",
+        "text": "我的课表"
+      },
+      {
+        "pagePath": "pages/student/select/select",
+        "text": "选课"
+      },
+      {
+        "pagePath": "pages/admin/schedule/schedule",
+        "text": "排课管理"
+      },
+      {
+        "pagePath": "pages/admin/courses/courses",
+        "text": "课程管理"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
